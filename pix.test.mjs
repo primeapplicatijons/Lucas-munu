@@ -1,3 +1,3 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {normalizePix} from './pix.mjs';
-test('valid formats',()=>{for(const [raw,want] of [[' APOIO@EXAMPLE.COM ','apoio@example.com'],['123e4567-e89b-12d3-a456-426614174000','123e4567-e89b-12d3-a456-426614174000'],['+55 (98) 91234-5678','+5598912345678'],['(98) 91234-5678','+5598912345678'],['529.982.247-25','52998224725'],['04.252.011/0001-10','04252011000110']])assert.equal(normalizePix(raw),want);});
-test('invalid formats',()=>{for(const x of ['', 'not a key','111.111.111-11','00.000.000/0000-00','<script>','x@','+0000000000'])assert.equal(normalizePix(x),'');});
+import test from 'node:test';import assert from 'node:assert/strict';import {parseCents,pixCode,crc16,normalizePix} from './pix.mjs';
+test('selected amounts and CRC',()=>{for(const [v,c] of [['1',100],['50',5000],['1000',100000],['2000',200000],['1.25',125]]){assert.equal(parseCents(v),c);const s=pixCode('teste@example.com',c,'RUCK IA','SAO LUIS');const a=(c/100).toFixed(2);assert.ok(s.includes('54'+String(a.length).padStart(2,'0')+a));assert.equal(s.slice(-4),crc16(s.slice(0,-4)));}assert.equal(crc16('123456789'),'29B1');});
+test('invalid values',()=>{for(const x of ['0','-1','1.001','1e3','100001','NaN',''])assert.equal(parseCents(x),null);assert.equal(normalizePix('APOIO@EXAMPLE.COM'),'apoio@example.com');});

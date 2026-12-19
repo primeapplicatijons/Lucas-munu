@@ -14,3 +14,8 @@ export function normalizePix(raw){
   if(/^[1-9]\d[2-9]\d{7}$/.test(digits)||/^[1-9]\d9\d{8}$/.test(digits))return '+55'+digits;
   return '';
 }
+export function parseCents(value){if(typeof value!=='string'||!/^\d{1,6}(?:\.\d{1,2})?$/.test(value))return null;const [r,c='']=value.split('.');const n=Number(r)*100+Number(c.padEnd(2,'0'));return n>=100&&n<=10000000?n:null;}
+function field(id,value){const n=Buffer.byteLength(value,'utf8');if(n>99)throw Error('Campo Pix muito longo');return id+String(n).padStart(2,'0')+value;}
+function label(v,n){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 .-]/g,'').trim().slice(0,n);}
+export function crc16(data){let crc=0xffff;for(const b of Buffer.from(data,'utf8')){crc^=b<<8;for(let j=0;j<8;j++)crc=((crc&0x8000)?(crc<<1)^0x1021:crc<<1)&0xffff;}return crc.toString(16).toUpperCase().padStart(4,'0');}
+export function pixCode(key,cents,name,city){key=normalizePix(key);name=label(name,25);city=label(city,15);if(!key||!name||!city||!Number.isSafeInteger(cents)||cents<100||cents>10000000)throw Error('Dados Pix inválidos');const amount=Math.floor(cents/100)+'.'+String(cents%100).padStart(2,'0');const body=field('00','01')+field('26',field('00','br.gov.bcb.pix')+field('01',key))+field('52','0000')+field('53','986')+field('54',amount)+field('58','BR')+field('59',name)+field('60',city)+field('62',field('05','***'))+'6304';return body+crc16(body);}
