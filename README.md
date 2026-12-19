@@ -1,0 +1,2 @@
+# Ruck IA — Apoio 2.0
+Servidor Node sem dependências. Configure PIX_KEY com uma chave Pix aleatória no painel privado do Render. Não há confirmação automática de pagamento. Execute npm start. A chave de recebimento é pública para doadores; não use senhas ou credenciais bancárias.

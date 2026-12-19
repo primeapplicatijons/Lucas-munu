@@ -1,0 +1,7 @@
+import http from 'node:http';
+import { readFileSync } from 'node:fs';
+const html=readFileSync(new URL('./public/index.html',import.meta.url));
+const key=(process.env.PIX_KEY||'').trim();
+const pixKey=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key)?key:'';
+const headers={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
+http.createServer((req,res)=>{for(const [k,v] of Object.entries(headers))res.setHeader(k,v);if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{'Allow':'GET, HEAD'});return res.end()}const path=new URL(req.url,'http://localhost').pathname;if(path==='/api/pix'){res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});return res.end(req.method==='HEAD'?undefined:JSON.stringify({key:pixKey}))}if(path==='/health'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end(req.method==='HEAD'?undefined:'ok')}if(path==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(req.method==='HEAD'?undefined:html)}res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Não encontrado')}).listen(Number(process.env.PORT||3000),'0.0.0.0');
