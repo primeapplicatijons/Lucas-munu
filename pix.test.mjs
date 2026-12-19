@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizePix} from './pix.mjs';
+test('valid formats',()=>{for(const [raw,want] of [[' APOIO@EXAMPLE.COM ','apoio@example.com'],['123e4567-e89b-12d3-a456-426614174000','123e4567-e89b-12d3-a456-426614174000'],['+55 (98) 91234-5678','+5598912345678'],['(98) 91234-5678','+5598912345678'],['529.982.247-25','52998224725'],['04.252.011/0001-10','04252011000110']])assert.equal(normalizePix(raw),want);});
+test('invalid formats',()=>{for(const x of ['', 'not a key','111.111.111-11','00.000.000/0000-00','<script>','x@','+0000000000'])assert.equal(normalizePix(x),'');});
