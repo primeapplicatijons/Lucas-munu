@@ -6,3 +6,5 @@ Pix estático copia e cola com valor (R$1 a R$100.000); não confirma pagamento.
 6.0: original editorial landing page inspired by clean AI-product navigation and development-fund donation flows. Preserves existing server-side Pix and authentication integrations. Site/chat previews are static HTML concepts; images and games use existing artwork. Client element IDs checked against preserved script.
 
 6.1: checkout Pix com passos claros e comprovante no aplicativo bancário. Login desabilitado não coleta dados; quando configurado, sessão renovável por cookie HttpOnly com prazo de até 7 dias a partir da emissão/renovação. Requer Supabase com projeto persistente, SMTP próprio para confirmação de e-mails públicos, schema.sql aplicado e variáveis de ambiente privadas. O Pix estático não confirma recebimento nem verifica titularidade da chave. Não criar banco temporário para cadastros reais.
+
+7.0: logo supplied by founder, responsive monochrome desktop/mobile banner, CSS animations respecting reduced motion, links to founder and project Instagram, WhatsApp coming soon. No authentication or payment provider changes.
