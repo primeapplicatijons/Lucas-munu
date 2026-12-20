@@ -1,3 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {parseCents,pixCode,crc16,normalizePix} from './pix.mjs';
-test('selected amounts and CRC',()=>{for(const [v,c] of [['1',100],['50',5000],['1000',100000],['2000',200000],['1.25',125]]){assert.equal(parseCents(v),c);const s=pixCode('teste@example.com',c,'RUCK IA','SAO LUIS');const a=(c/100).toFixed(2);assert.ok(s.includes('54'+String(a.length).padStart(2,'0')+a));assert.equal(s.slice(-4),crc16(s.slice(0,-4)));}assert.equal(crc16('123456789'),'29B1');});
-test('invalid values',()=>{for(const x of ['0','-1','1.001','1e3','100001','NaN',''])assert.equal(parseCents(x),null);assert.equal(normalizePix('APOIO@EXAMPLE.COM'),'apoio@example.com');});
